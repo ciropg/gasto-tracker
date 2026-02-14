@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GastoTracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>GastoTracker</h1>
+      <button id="exportCsvBtn" class="btn btn-secondary" type="button">Exportar CSV</button>
+    </header>
+
+    <section class="card">
+      <h2>Registrar movimiento</h2>
+      <form id="expenseForm" novalidate>
+        <div class="form-grid">
+          <label>
+            Fecha
+            <input type="date" id="date" required />
+          </label>
+
+          <label>
+            Concepto
+            <input type="text" id="concept" placeholder="Ej. Supermercado" required />
+          </label>
+
+          <label>
+            Categoria
+            <select id="category" required>
+              <option value="">Selecciona...</option>
+              <option value="Comida">Comida</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Vivienda">Vivienda</option>
+              <option value="Salud">Salud</option>
+              <option value="Ocio">Ocio</option>
+              <option value="Servicios">Servicios</option>
+              <option value="Salario">Salario</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </label>
+
+          <label>
+            Tipo
+            <select id="type" required>
+              <option value="egreso">Egreso</option>
+              <option value="ingreso">Ingreso</option>
+            </select>
+          </label>
+
+          <label>
+            Monto
+            <input type="number" id="amount" min="0.01" step="0.01" placeholder="0.00" required />
+          </label>
+        </div>
+
+        <p id="formError" class="error" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button id="submitBtn" class="btn btn-primary" type="submit">Agregar</button>
+          <button id="cancelEditBtn" class="btn btn-secondary" type="button" hidden>Cancelar edicion</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Filtros</h2>
+      <div class="filters">
+        <label>
+          Tipo
+          <select id="filterType">
+            <option value="todos">Todos</option>
+            <option value="ingreso">Ingresos</option>
+            <option value="egreso">Egresos</option>
+          </select>
+        </label>
+
+        <label>
+          Categoria
+          <select id="filterCategory">
+            <option value="todas">Todas</option>
+          </select>
+        </label>
+
+        <label>
+          Buscar
+          <input id="searchText" type="text" placeholder="Concepto o categoria..." />
+        </label>
+      </div>
+    </section>
+
+    <section class="totals">
+      <article class="total-card income">
+        <h3>Ingresos</h3>
+        <p id="totalIncome">$0.00</p>
+      </article>
+      <article class="total-card expense">
+        <h3>Egresos</h3>
+        <p id="totalExpense">$0.00</p>
+      </article>
+      <article class="total-card balance">
+        <h3>Balance</h3>
+        <p id="totalBalance">$0.00</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Movimientos</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Concepto</th>
+              <th>Categoria</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Accion</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="empty">No hay movimientos registrados.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
